@@ -68,7 +68,7 @@ def choose_from_list(state: State) -> Page:
                Text("Type in the Correct Fish Below:")]
     for fish in state.matching_fish:
         for fish1_object in fish_image_list:
-            if fish1_object.name == fish.common_names[0]:
+            if fish1_object.name.lower() == fish.common_names[0].lower():
                 grouped_pics = Div(Text(fish.common_names[0]), LineBreak(),
                                    Image(fish1_object.url))
                 content.append(grouped_pics)
