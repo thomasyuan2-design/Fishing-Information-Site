@@ -17,7 +17,7 @@ class Fish:
 all_fish_list = [
     Fish(["Striped Bass", "Rockfish"], 28.0, 31.0, [Season("January", "1", "December", "31")]),
 Fish(["Summer Flounder", "Fluke"], 17.5, 999.9, [Season("June", "1", "December", "31")]),
-Fish(["Black Sea Bass"], 12.5, 999.9, [Season("May", "1", "December", "31")]),
+Fish(["Black Seabass"], 12.5, 999.9, [Season("May", "1", "December", "31")]),
 Fish(["Weakfish", "Gray Trout", "Sea Trout"], 13.0, 999.9, [Season("January", "1", "December", "31")]),
 Fish(["Bluefish"], 0.0, 999.9, [Season("January", "1", "December", "31")]),
 Fish(["Tautog", "Blackfish"], 16.0, 999.9, [Season("January", "1", "May", "15"), Season("July", "1", "December", "31")]),
