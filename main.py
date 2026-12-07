@@ -4,11 +4,11 @@ from drafter import *
 from Fish import all_fish_list, Fish, Season
 from fish_images import fish1, fish_image_list
 
-set_website_title("Delaware Fishing Information and Regulations")
+set_website_title("Delaware Fishing Regulations and Information")
 set_site_information(
     author="Thomas Yuan",
-    description="Find regulations and information on the fish residing in Delaware's waters.",
-    sources="Thanks to the Drafter docs and my study group.",
+    description="Find information on the fish that inhabit Delaware's waters.",
+    sources="",
     planning=[""],
     links=[""]
 )
@@ -70,7 +70,7 @@ def choose_from_list(state: State) -> Page:
         for fish1_object in fish_image_list:
             if fish1_object.name == fish.common_names[0]:
                 grouped_pics = Div(Text(fish.common_names[0]), LineBreak(),
-                                   Image("images/" + fish1_object.url))
+                                   Image(fish1_object.url))
                 content.append(grouped_pics)
                 break
     content.append(TextBox("chosen_name", ""))
@@ -115,7 +115,7 @@ def fish_information(state: State) -> Page:
     image_url = ""
     for fish1_object in fish_image_list:
         if fish1_object.name.lower() == primary_name.lower():
-            image_url = "images/" + fish1_object.url
+            image_url = fish1_object.url
             break
     return Page(state, [Header(primary_name),
                 Image(image_url, width = 300),
