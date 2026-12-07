@@ -12,7 +12,7 @@ set_site_information(
     planning=[""],
     links=[""]
 )
-hide_debug_information()
+#hide_debug_information()
 set_website_framed(False)
 
 NO_FISH = Fish(["Unknown Fish"], 0.0, 0.0, [])
