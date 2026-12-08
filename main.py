@@ -174,7 +174,7 @@ def check_size(state: State, fish_size: str) -> Page:
     fish = state.selected_fish
     if fish.min_size < 0:
         result = "Harvesting this fish is PROHIBITED."
-    if fish.min_size <= size and size <= fish.max_size:
+    elif fish.min_size <= size and size <= fish.max_size:
         result = "Your fish is within size limits."
     else:
         result = "Your fish is NOT within size limits."
