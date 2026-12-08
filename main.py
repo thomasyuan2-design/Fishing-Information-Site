@@ -121,7 +121,8 @@ def fish_information(state: State) -> Page:
                 Image(image_url, width = 300),
                 Div(Text("Common Names: " + ", ".join(chosen_fish.common_names))),
                 Div(Button("Regulation Information", go_to_regulations),
-                    Button("New Search", go_home))])
+                    Button("New Search", go_home),
+                    Button("Previous Page", go_back))])
 
 @route
 def go_to_regulations(state: State) -> Page:
@@ -147,7 +148,7 @@ def go_to_regulations(state: State) -> Page:
             maximum = "No Maximum Size"
         else:
             maximum = str(fish.max_size)
-        size_info = Text("Minimum Size: " + minimum + " | " + "Maximum Size: " + maximum)
+        size_info = Text("Minimum Size: " + minimum + " inches" + " | " + "Maximum Size: " + maximum + " inches")
     content = [Header("Regulation Information: " + primary_name),
                 size_info,
                 LineBreak(),
@@ -155,14 +156,15 @@ def go_to_regulations(state: State) -> Page:
                 Button("Check Fish Size", check_fish_size),
                 Button("Season Information", season_information),
                 Button("Return to Fish Information", fish_information),
-                Button("New Search", go_home)]
+                Button("New Search", go_home),
+                Button("Previous Page", go_back)]
     return Page(state, content)
 
 @route
 def check_fish_size(state: State) -> Page:
     state.current_page = "check_fish_size"
     return Page(state, [Header("Check Fish Size"),
-               Text("Enter the size of your fish: "),
+               Text("Enter the size of your fish in inches: "),
                TextBox("fish_size", ""),
                Button("Check Size", check_size),
                Button("Previous Page", go_back)])
@@ -171,6 +173,8 @@ def check_fish_size(state: State) -> Page:
 def check_size(state: State, fish_size: str) -> Page:
     size = float(fish_size)
     fish = state.selected_fish
+    if fish.min_size < 0:
+        result = "Harvesting this fish is PROHIBITED."
     if fish.min_size <= size and size <= fish.max_size:
         result = "Your fish is within size limits."
     else:
@@ -225,6 +229,7 @@ def season_information(state: State) -> Page:
         content.append(Text(s))
     content.append(Button("Return to Regulations", go_to_regulations))
     content.append(Button("Return to Fish Information", fish_information))
+    content.append(Button("Previous Page", go_back))
     return Page(state, content)
 
 @route
