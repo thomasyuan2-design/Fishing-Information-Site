@@ -8,7 +8,7 @@ class fish1:
 fish_image_list = [
     fish1("Striped Bass", "striped bass.jpg"),
     fish1("Summer Flounder", "summer flounder.jpg"),
-    fish1("Black Sea Bass", "black sea bass.jpg"),
+    fish1("Black Seabass", "black seabass.jpg"),
     fish1("Weakfish", "weakfish.jpg"),
     fish1("Bluefish", "bluefish.jpg"),
     fish1("Tautog", "tautog.jpg"),
