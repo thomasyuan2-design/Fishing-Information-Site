@@ -155,9 +155,8 @@ def go_to_regulations(state: State) -> Page:
                 Text("Open Season:"),
                 Button("Check Fish Size", check_fish_size),
                 Button("Season Information", season_information),
-                Button("Return to Fish Information", fish_information),
-                Button("New Search", go_home),
-                Button("Previous Page", go_back)]
+                Button("Return to Fish Information", go_back),
+                Button("New Search", go_home)]
     return Page(state, content)
 
 @route
@@ -227,9 +226,8 @@ def season_information(state: State) -> Page:
         all_seasons.append(season_session)
     for s in all_seasons:
         content.append(Text(s))
-    content.append(Button("Return to Regulations", go_to_regulations))
+    content.append(Button("Return to Regulations", go_back))
     content.append(Button("Return to Fish Information", fish_information))
-    content.append(Button("Previous Page", go_back))
     return Page(state, content)
 
 @route
